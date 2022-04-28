@@ -38,7 +38,7 @@
                             setAns({
                               id: ques.ques_id,
                               value: parseInt(e.target.value),
-                              title: ch.ans_title
+                              title: ch.ans_title,
                             })
                         "
                       >
@@ -138,72 +138,72 @@
   </div>
 </template>
 <script>
-import Sidebar from "@/components/sidebar.vue";
-import { mapState, mapMutations, mapActions } from "vuex";
+import Sidebar from '@/components/sidebar.vue'
+import { mapState, mapMutations, mapActions } from 'vuex'
 export default {
   components: {
-    Sidebar
+    Sidebar,
   },
-  name: "Patientlist",
+  name: 'Patientlist',
   data() {
     return {
-      order: "is-right",
-      size: "default",
-      prevIcon: "chevron-left",
-      nextIcon: "chevron-right",
+      order: 'is-right',
+      size: 'default',
+      prevIcon: 'chevron-left',
+      nextIcon: 'chevron-right',
       isEditResult: false,
-      anstitle: "",
+      anstitle: '',
       ansvalue: 0,
-      resultans: ""
-    };
+      resultans: '',
+    }
   },
   computed: {
     ...mapState({
       count: state => state.count,
-      form: "json",
-      ans: "keep_ans",
-      user: "user"
+      form: 'json',
+      ans: 'keep_ans',
+      user: 'user',
     }),
-    ...mapState(["formFinish"])
+    ...mapState(['formFinish']),
   },
   methods: {
-    ...mapMutations(["setAns", "setFormFinish", "setFallRisk"]),
-    ...mapActions(["getUserById"]),
+    ...mapMutations(['setAns', 'setFormFinish', 'setFallRisk']),
+    ...mapActions(['getUserById']),
     sumResult() {
-      console.log(this.ans);
-      this.isEditResult = true;
-      this.anstitle = "";
-      this.ansvalue = 0;
-      this.resultans = "";
+      console.log(this.ans)
+      this.isEditResult = true
+      this.anstitle = ''
+      this.ansvalue = 0
+      this.resultans = ''
 
       for (var i = 0; i < 28; i++) {
-        this.ansvalue += this.ans[i].ans_value;
+        this.ansvalue += this.ans[i].ans_value
       }
 
       if (this.ansvalue >= 0 && this.ansvalue <= 7) {
-        this.anstitle = "มีความเสี่ยงที่จะหกล้ม ให้ทำการทดสอบ stan test";
+        this.anstitle = 'มีความเสี่ยงที่จะหกล้ม ให้ทำการทดสอบ stan test'
       } else if (this.ansvalue >= 8 && this.ansvalue <= 17) {
-        this.anstitle = "มีความเสี่ยงที่จะหกล้มปานกลาง";
+        this.anstitle = 'มีความเสี่ยงที่จะหกล้มปานกลาง'
       } else if (this.ansvalue >= 18 && this.ansvalue <= 30) {
-        this.anstitle = "มีความเสี่ยงที่จะหกล้มสูง";
+        this.anstitle = 'มีความเสี่ยงที่จะหกล้มสูง'
       }
 
-      this.resultans = "ได้คะแนน " + this.ansvalue + " คะแนน " + this.anstitle;
-      this.setFallRisk(this.resultans);
+      this.resultans = 'ได้คะแนน ' + this.ansvalue + ' คะแนน ' + this.anstitle
+      this.setFallRisk(this.resultans)
     },
     Finish() {
-      this.formFinish.push("FallRisk");
-      this.setFormFinish(this.formFinish);
-      console.log(this.formFinish);
-    }
+      this.formFinish.push('FallRisk')
+      this.setFormFinish(this.formFinish)
+      console.log(this.formFinish)
+    },
   },
   beforeRouteEnter(to, from, next) {
-    console.log("before");
+    console.log('before')
     next(vm => {
-      vm.getUserById();
-    });
-  }
-};
+      vm.getUserById()
+    })
+  },
+}
 </script>
 <style>
 h1 {
