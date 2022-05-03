@@ -16,6 +16,7 @@
               แบบประเมินภาวะโภชนาการ (MNA)
             </p>
           </div>
+
           <div
             class="questions"
             v-for="ques in form.slice(0, 5)"
@@ -68,7 +69,7 @@
                     style="float: left; margin-left: 5px"
                     type="text"
                     v-model="ques.ans_input"
-                    :placeholder="user.bmi"
+                    :placeholder="patient.bmi"
                     disabled
                   /><br />
                   <div v-for="ch in ques.choice" :key="ch.ans_id">
@@ -96,6 +97,7 @@
               </div>
             </div>
           </div>
+
           <div class="columns mt-4">
             <div class="column is-1">
               <b-button class="mr-2" disabled>
@@ -108,7 +110,7 @@
               </router-link>
             </div>
             <div class="column is-11 is-offset-4">
-              <router-link to="/startpage">
+              <router-link to="/dashboard">
                 <b-button
                   class="back mr-2"
                   type="is-light"
@@ -172,11 +174,7 @@
               >
                 ย้อนกลับ
               </p>
-              <router-link
-                class="card-footer-item"
-                to="/forms/form2"
-                @click="Finish()"
-              >
+              <router-link class="card-footer-item" to="/forms/form2">
                 <p style="color: #047857">
                   ทำแบบประเมินถัดไป
                 </p>
@@ -211,18 +209,16 @@ export default {
   },
   computed: {
     ...mapState({
-      count: state => state.count,
       form: 'questions',
       ans: 'keep_ans',
-      user: 'user',
+      patient: 'patient',
     }),
-    ...mapState(['formFinish', 'UserId']),
   },
   methods: {
-    ...mapMutations(['setAns', 'setFormFinish', 'setMNA']),
-    ...mapActions(['getUserById']),
+    ...mapMutations(['setAns', 'setMNA']),
+    ...mapActions(['getPatientById']),
     sumResult() {
-      console.log(this.ans)
+      // console.log(this.ans)
       this.isEditResult = true
       this.ansvalue = 0
       this.anstitle = ''
@@ -244,16 +240,11 @@ export default {
 
       this.setMNA(this.resultans)
     },
-    Finish() {
-      this.formFinish.push('MNA')
-      this.setFormFinish(this.formFinish)
-      console.log(this.formFinish)
-    },
   },
   beforeRouteEnter(to, from, next) {
     console.log('before')
     next(vm => {
-      vm.getUserById()
+      vm.getPatientById()
     })
   },
 }
