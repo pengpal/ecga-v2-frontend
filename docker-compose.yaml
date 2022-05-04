@@ -1,6 +1,5 @@
 version: '3.7'
 
-
 services:
   fe:
     image: ghcr.io/pengpal/e-cga-api:latest
