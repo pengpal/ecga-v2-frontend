@@ -177,9 +177,12 @@ export default new Vuex.Store({
     getWhoLogin({ commit }) {
       const token = () => localStorage.getItem('token')
       return Vue.axios
-        .get(`http://localhost:8080/api/auth/me`, {
-          headers: { Authorization: 'Bearer ' + token },
-        })
+        .get(
+          `http://localhost:8080/api/auth/me`,
+          {
+            headers: { Authorization: 'Bearer ' + token },
+          },
+        )
         .then(res => {
           commit('setWhoLogin', res.data)
         })
@@ -231,11 +234,14 @@ export default new Vuex.Store({
     },
     getAllPatient({ state, commit }) {
       return Vue.axios
-        .get(`http://localhost:8080/api/patient`, {
-          params: {
-            search: state.search,
+        .get(
+          `http://localhost:8080/api/patient`,
+          {
+            params: {
+              search: state.search,
+            },
           },
-        })
+        )
         .then(data => {
           const patientAdapter = original => ({
             ...original,
@@ -334,7 +340,10 @@ export default new Vuex.Store({
         patientId: state.patientId,
       }
       return Vue.axios
-        .post(`http://localhost:8080/api/result`, body)
+        .post(
+          `http://localhost:8080/api/result`,
+          body,
+        )
         .then(res => {
           console.log(res)
           commit('resetCreatePatient')
