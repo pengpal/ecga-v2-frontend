@@ -38,3 +38,8 @@ The lockfiles point to a package registry that no longer works, so remove them b
 ## Team
 
 [@pengpal](https://github.com/pengpal) and [@pasaweez](https://github.com/pasaweez)
+
+<br>
+
+<a href="https://github.com/pengpal#gh-light-mode-only"><img src="https://raw.githubusercontent.com/pengpal/pengpal/main/art/headers/ecga-v2-frontend-light.svg" alt="Back to pengpal's profile"></a>
+<a href="https://github.com/pengpal#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/pengpal/pengpal/main/art/headers/ecga-v2-frontend-dark.svg" alt="Back to pengpal's profile"></a>
