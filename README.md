@@ -1,12 +1,20 @@
+<div align="center">
+
+<img src="icon.svg" alt="" width="112">
+
 # E-CGA v2 frontend
+
+A web app that helps nurses assess the health of older patients.
 
 `Vue 2` `Vuex` `Vue Router` `Buefy` `Axios` `Docker`
 
-A web app that helps nurses assess the health of older patients. We rebuilt it in 2022 with a new dashboard, seven of the original assessments and a layout that works on iPad.
-
 [Backend](https://github.com/pengpal/ecga-v2-backend) · [Version 1](https://github.com/pengpal/ecga-frontend)
 
+</div>
+
 <img src="preview.png" alt="The dashboard in Thai: a list of made-up patients with the date of their last assessment" width="100%">
+
+We rebuilt it in 2022 with a new dashboard, seven of the original assessments and a layout that works on iPad.
 
 ## Quick start
 
